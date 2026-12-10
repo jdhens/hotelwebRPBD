@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HotelDB — управление гостиницей</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js?v=5" defer></script>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand"><span class="brand-symbol">H</span><strong>HotelDB</strong><span>Рабочее пространство</span></div>
+      <div class="eyebrow">Вход в систему</div>
+      <h1>Управление гостиницей</h1>
+      <p>Подключение к базе данных SQL Server.</p>
+      <form id="loginForm">
+        <label>Сервер SQL Server<input name="server" value=".\SQLEXPRESS" required autocomplete="off"></label>
+        <label class="checkline"><input name="windows" type="checkbox" checked><span>Аутентификация Windows</span></label>
+        <div id="sqlCredentials" hidden>
+          <label>SQL-логин<input name="user" autocomplete="username"></label>
+          <label>Пароль<input name="password" type="password" autocomplete="current-password"></label>
+        </div>
+        <button class="primary full" type="submit">Подключиться</button>
+      </form>
+      <div id="loginError" class="form-error" role="alert"></div>
+      <small>Локальный доступ · пароль не сохраняется на диск</small>
+    </div>
+  </div>
+
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-head"><span class="brand-symbol">H</span><div><strong>HotelDB</strong><small>Управление гостиницей</small></div></div>
+      <nav id="navigation" aria-label="Основное меню"></nav>
+      <div class="sidebar-foot"><div class="connection-dot"></div><span>Подключено к SQL Server</span></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="crumb">Раздел <span>/</span> <b id="crumbCurrent">Обзор</b></div><div class="account"><span id="identity"></span><button id="logoutButton" class="text-button">Выйти</button></div></header>
+      <main id="main"></main>
+    </div>
+  </div>
+
+  <dialog id="editDialog" class="edit-dialog"><form id="editForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">HOTELDB / ЗАПИСЬ</div><h2 id="dialogTitle"></h2></div><button type="button" id="closeDialog" class="icon-button" aria-label="Закрыть">×</button></div><div id="formFields" class="form-fields"></div><div class="dialog-actions"><button type="button" id="cancelDialog" class="secondary">Отмена</button><button class="primary" type="submit">Сохранить</button></div><div id="formError" class="form-error" role="alert"></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
