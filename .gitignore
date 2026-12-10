@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.bak
+*.mdf
+*.ldf
+*.log
+.env
+appsettings.Local.json
